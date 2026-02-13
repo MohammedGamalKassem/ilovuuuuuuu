@@ -1,0 +1,94 @@
+:root {
+  --bg: #d00000;
+  --text: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+.stage {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  padding: 24px;
+  overflow: hidden;
+}
+
+.gif {
+  width: min(360px, 80vw);
+  height: auto;
+  border-radius: 10px;
+}
+
+.question {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(26px, 4vw, 44px);
+  line-height: 1.1;
+}
+
+.buttons {
+  position: relative;
+  width: min(520px, 92vw);
+  height: 140px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
+.btn {
+  border: 0;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 18px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.btn:focus-visible {
+  outline: 3px solid rgba(255, 255, 255, 0.9);
+  outline-offset: 3px;
+}
+
+.btn-yes {
+  background: #ffffff;
+  color: #7a0000;
+  transform: scale(var(--yes-scale, 1));
+  transition: transform 180ms ease;
+}
+
+.btn-no {
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+  position: fixed;
+  left: calc(50% + 120px);
+  top: 50%;
+  transform: translate(-50%, -50%);
+  transition: left 0ms, top 0ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-yes {
+    transition: none;
+  }
+}
